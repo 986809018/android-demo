@@ -110,4 +110,59 @@ app/build/outputs/apk/debug/app-debug.apk  (5.3MB)
 
 ---
 
-**提示**：Debg 版本 APK 可以直接安装使用，无需签名。
+**提示**：Debug 版本 APK 可以直接安装使用，无需签名。
+
+## 上传到 Git 远程仓库（GitHub/GitLab/Gitee 等）
+
+### 1. 本地已经初始化好了 Git
+
+项目已在本机完成 Git 初始化和首次提交：
+```bash
+cd android-demo
+git log --oneline  # 查看提交历史
+```
+
+### 2. 在 GitHub 上创建远程仓库
+
+去 [github.com](https://github.com) 登录后：
+- 点击右上角 `+` → **New repository**
+- Repository name 填写 `android-demo`
+- 选择 Public 或 Private
+- **不要勾选** "Initialize this repository with a README"（我们已有）
+- 点击 **Create repository**
+
+### 3. 推送本地代码到远程仓库
+
+创建好后，GitHub 会显示两行命令，复制并执行：
+
+```bash
+# 方式一：HTTPS（推荐，简单）
+git remote add origin https://github.com/你的用户名/android-demo.git
+git branch -M main
+git push -u origin main
+
+# 方式二：SSH（需要先配置 SSH Key）
+git remote add origin git@github.com:你的用户名/android-demo.git
+git branch -M main
+git push -u origin main
+```
+
+> **注意**：如果用 HTTPS 方式，推送时会弹出窗口让你输入 GitHub 用户名和密码（密码用 **Personal Access Token**，不是登录密码）。
+> [生成 Token 教程](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+
+### 4. 后续修改后更新代码
+
+```bash
+# 三步走
+git add .
+git commit -m "修改了xxx功能"
+git push
+```
+
+### 5. 别人下载你的代码
+
+```bash
+git clone https://github.com/你的用户名/android-demo.git
+cd android-demo
+./gradlew assembleDebug   # 直接打包
+```
